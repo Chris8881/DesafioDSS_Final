@@ -3,7 +3,7 @@
 $host = "localhost";
 $user = "root";
 $password = "";
-$database = "inventario_productos";
+$database = "inventario_productos_dss";
 
 $conexion = mysqli_connect(
     $host,

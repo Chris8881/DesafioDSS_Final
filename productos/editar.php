@@ -1,15 +1,31 @@
 <?php
 
+// Verifica si el usuario inició sesión
 include("../includes/auth.php");
 
+// Conexión a la base de datos
 require_once __DIR__ . '/../config/conexion.php';
+
+/*
+|--------------------------------------------------------------------------
+| OBTENER ID DEL PRODUCTO
+|--------------------------------------------------------------------------
+*/
 
 $id = $_GET['id'];
 
-$sql = "SELECT * FROM productos WHERE id_producto = '$id'";
+/*
+|--------------------------------------------------------------------------
+| CONSULTA PRODUCTO
+|--------------------------------------------------------------------------
+*/
+
+$sql = "SELECT * FROM productos
+        WHERE id_producto = '$id'";
 
 $resultado = mysqli_query($conexion, $sql);
 
+// Obtiene datos del producto
 $producto = mysqli_fetch_assoc($resultado);
 
 ?>
@@ -23,17 +39,28 @@ $producto = mysqli_fetch_assoc($resultado);
 
     <title>Editar Producto</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
 
 </head>
 
 <body class="bg-light">
+
+    <!-- NAVBAR -->
+
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 
         <div class="container">
 
-            <a class="navbar-brand" href="../dashboard.php">
+            <a
+                class="navbar-brand"
+                href="../dashboard.php">
+
                 Inventario DSS
+
             </a>
 
             <button
@@ -55,7 +82,9 @@ $producto = mysqli_fetch_assoc($resultado);
                         <a
                             class="nav-link"
                             href="../dashboard.php">
+
                             Dashboard
+
                         </a>
 
                     </li>
@@ -65,7 +94,9 @@ $producto = mysqli_fetch_assoc($resultado);
                         <a
                             class="nav-link"
                             href="../productos/listar.php">
+
                             Productos
+
                         </a>
 
                     </li>
@@ -74,8 +105,10 @@ $producto = mysqli_fetch_assoc($resultado);
 
                         <a
                             class="nav-link"
-                            href="../Inventario_DSS/productos/agregar.php">
+                            href="../productos/agregar.php">
+
                             Agregar
+
                         </a>
 
                     </li>
@@ -104,7 +137,9 @@ $producto = mysqli_fetch_assoc($resultado);
                     <a
                         href="../login/logout.php"
                         class="btn btn-danger btn-sm">
+
                         Salir
+
                     </a>
 
                 </div>
@@ -115,20 +150,28 @@ $producto = mysqli_fetch_assoc($resultado);
 
     </nav>
 
+    <!-- CONTENIDO -->
+
     <div class="container mt-5">
 
         <div class="card shadow">
 
             <div class="card-header bg-warning">
+
                 <h3>Editar Producto</h3>
+
             </div>
 
             <div class="card-body">
+
+                <!-- FORMULARIO -->
 
                 <form
                     action="actualizar.php"
                     method="POST"
                     enctype="multipart/form-data">
+
+                    <!-- ID OCULTO -->
 
                     <input
                         type="hidden"
@@ -136,6 +179,8 @@ $producto = mysqli_fetch_assoc($resultado);
                         value="<?php echo $producto['id_producto']; ?>">
 
                     <div class="row">
+
+                        <!-- NOMBRE -->
 
                         <div class="col-md-6 mb-3">
 
@@ -149,6 +194,8 @@ $producto = mysqli_fetch_assoc($resultado);
                                 required>
 
                         </div>
+
+                        <!-- MARCA -->
 
                         <div class="col-md-6 mb-3">
 
@@ -165,6 +212,8 @@ $producto = mysqli_fetch_assoc($resultado);
 
                     </div>
 
+                    <!-- DESCRIPCIÓN -->
+
                     <div class="mb-3">
 
                         <label>Descripción</label>
@@ -179,6 +228,8 @@ $producto = mysqli_fetch_assoc($resultado);
 
                     <div class="row">
 
+                        <!-- CATEGORÍA -->
+
                         <div class="col-md-4 mb-3">
 
                             <label>Categoría</label>
@@ -192,6 +243,8 @@ $producto = mysqli_fetch_assoc($resultado);
 
                         </div>
 
+                        <!-- PROVEEDOR -->
+
                         <div class="col-md-4 mb-3">
 
                             <label>Proveedor</label>
@@ -204,6 +257,8 @@ $producto = mysqli_fetch_assoc($resultado);
                                 required>
 
                         </div>
+
+                        <!-- CÓDIGO -->
 
                         <div class="col-md-4 mb-3">
 
@@ -222,6 +277,8 @@ $producto = mysqli_fetch_assoc($resultado);
 
                     <div class="row">
 
+                        <!-- PRECIO -->
+
                         <div class="col-md-4 mb-3">
 
                             <label>Precio</label>
@@ -236,6 +293,8 @@ $producto = mysqli_fetch_assoc($resultado);
 
                         </div>
 
+                        <!-- STOCK -->
+
                         <div class="col-md-4 mb-3">
 
                             <label>Stock</label>
@@ -249,6 +308,8 @@ $producto = mysqli_fetch_assoc($resultado);
 
                         </div>
 
+                        <!-- ESTADO -->
+
                         <div class="col-md-4 mb-3">
 
                             <label>Estado</label>
@@ -257,22 +318,30 @@ $producto = mysqli_fetch_assoc($resultado);
                                 name="estado"
                                 class="form-control">
 
-                                <option value="1"
+                                <option
+                                    value="1"
+
                                     <?php
                                     if ($producto['estado'] == 1) {
                                         echo "selected";
                                     }
                                     ?>>
+
                                     Activo
+
                                 </option>
 
-                                <option value="0"
+                                <option
+                                    value="0"
+
                                     <?php
                                     if ($producto['estado'] == 0) {
                                         echo "selected";
                                     }
                                     ?>>
+
                                     Inactivo
+
                                 </option>
 
                             </select>
@@ -282,6 +351,8 @@ $producto = mysqli_fetch_assoc($resultado);
                     </div>
 
                     <div class="row">
+
+                        <!-- FECHA -->
 
                         <div class="col-md-6 mb-3">
 
@@ -296,6 +367,8 @@ $producto = mysqli_fetch_assoc($resultado);
 
                         </div>
 
+                        <!-- NUEVA IMAGEN -->
+
                         <div class="col-md-6 mb-3">
 
                             <label>Nueva Imagen</label>
@@ -309,20 +382,33 @@ $producto = mysqli_fetch_assoc($resultado);
 
                     </div>
 
+                    <!-- IMAGEN ACTUAL -->
+
                     <div class="mb-3">
 
                         <img
                             src="../uploads/productos/<?php echo $producto['imagen']; ?>"
-                            width="120">
+                            width="120"
+                            class="rounded border">
 
                     </div>
 
-                    <button type="submit" class="btn btn-success">
+                    <!-- BOTONES -->
+
+                    <button
+                        type="submit"
+                        class="btn btn-success">
+
                         Actualizar
+
                     </button>
 
-                    <a href="listar.php" class="btn btn-secondary">
+                    <a
+                        href="listar.php"
+                        class="btn btn-secondary">
+
                         Volver
+
                     </a>
 
                 </form>
@@ -332,6 +418,10 @@ $producto = mysqli_fetch_assoc($resultado);
         </div>
 
     </div>
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 

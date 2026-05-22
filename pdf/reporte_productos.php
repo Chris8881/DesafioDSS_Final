@@ -15,9 +15,10 @@ $pdf->Ln(5);
 // ENCABEZADOS
 $pdf->SetFont('Arial', 'B', 11);
 
-$pdf->Cell(80, 10, 'Nombre', 1);
-$pdf->Cell(60, 10, 'Marca', 1);
+$pdf->Cell(70, 10, 'Nombre', 1);
+$pdf->Cell(50, 10, 'Marca', 1);
 $pdf->Cell(30, 10, 'Precio', 1);
+$pdf->Cell(30, 10, 'Stock', 1);
 
 $pdf->Ln();
 
@@ -31,9 +32,10 @@ while ($fila = mysqli_fetch_assoc($resultado)) {
 
     $nombre = substr($fila['nombre'], 0, 25);
 
-    $pdf->Cell(80, 10, utf8_decode($nombre), 1);
-    $pdf->Cell(60, 10, utf8_decode($fila['marca']), 1);
+    $pdf->Cell(70, 10, utf8_decode($nombre), 1);
+    $pdf->Cell(50, 10, utf8_decode($fila['marca']), 1);
     $pdf->Cell(30, 10, '$' . $fila['precio'], 1);
+    $pdf->Cell(30, 10, $fila['stock'], 1);
 
     $pdf->Ln();
 }

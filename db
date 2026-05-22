@@ -1,0 +1,139 @@
+CREATE DATABASE inventario_productos_dss;
+
+USE inventario_productos_dss;
+
+-- =========================================
+-- TABLA USUARIOS
+-- =========================================
+
+CREATE TABLE usuarios (
+
+    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+
+    nombre_completo VARCHAR(100) NOT NULL,
+
+    usuario VARCHAR(50) NOT NULL,
+
+    clave VARCHAR(100) NOT NULL,
+
+    foto VARCHAR(255) NOT NULL
+
+);
+
+-- =========================================
+-- USUARIO DE PRUEBA
+-- =========================================
+
+INSERT INTO usuarios (
+
+    nombre_completo,
+    usuario,
+    clave,
+    foto
+
+)
+
+VALUES (
+
+    'Christian Palacios',
+    'admin',
+    '12345',
+    'default.png'
+
+);
+
+-- =========================================
+-- TABLA PRODUCTOS
+-- =========================================
+
+CREATE TABLE productos (
+
+    id_producto INT AUTO_INCREMENT PRIMARY KEY,
+
+    nombre VARCHAR(100) NOT NULL,
+
+    descripcion TEXT NOT NULL,
+
+    marca VARCHAR(100) NOT NULL,
+
+    categoria VARCHAR(100) NOT NULL,
+
+    proveedor VARCHAR(100) NOT NULL,
+
+    precio DECIMAL(10,2) NOT NULL,
+
+    stock INT NOT NULL,
+
+    fecha_ingreso DATE NOT NULL,
+
+    estado TINYINT(1) NOT NULL,
+
+    imagen VARCHAR(255) NOT NULL,
+
+    codigo_producto VARCHAR(100) NOT NULL
+
+);
+
+-- =========================================
+-- PRODUCTOS DE PRUEBA
+-- =========================================
+
+INSERT INTO productos (
+
+    nombre,
+    descripcion,
+    marca,
+    categoria,
+    proveedor,
+    precio,
+    stock,
+    fecha_ingreso,
+    estado,
+    imagen,
+    codigo_producto
+
+)
+
+VALUES
+
+(
+    'Mouse Gamer',
+    'Mouse RGB profesional',
+    'Logitech',
+    'Gaming',
+    'TechSupplier',
+    25.99,
+    10,
+    '2026-05-22',
+    1,
+    'mouse.jpg',
+    'PRD-001'
+),
+
+(
+    'Teclado Mecánico',
+    'Teclado mecánico RGB',
+    'Redragon',
+    'Periféricos',
+    'GameStore',
+    45.50,
+    5,
+    '2026-05-22',
+    1,
+    'teclado.jpg',
+    'PRD-002'
+),
+
+(
+    'Monitor 24',
+    'Monitor Full HD 144Hz',
+    'Samsung',
+    'Monitores',
+    'TechSupplier',
+    199.99,
+    3,
+    '2026-05-22',
+    1,
+    'monitor.jpg',
+    'PRD-003'
+);

@@ -4,9 +4,13 @@
 <head>
 
     <meta charset="UTF-8">
+
     <title>Login</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
 
 </head>
 
@@ -21,25 +25,47 @@
                 <div class="card shadow">
 
                     <div class="card-header text-center">
+
                         <h3>Iniciar Sesión</h3>
+
                     </div>
 
                     <div class="card-body">
 
+                        <!-- Formulario Login -->
+
                         <form id="frmLogin">
 
                             <div class="mb-3">
+
                                 <label>Usuario</label>
-                                <input type="text" name="usuario" class="form-control">
+
+                                <input
+                                    type="text"
+                                    name="usuario"
+                                    class="form-control"
+                                    required>
+
                             </div>
 
                             <div class="mb-3">
+
                                 <label>Contraseña</label>
-                                <input type="password" name="clave" class="form-control">
+
+                                <input
+                                    type="password"
+                                    name="clave"
+                                    class="form-control"
+                                    required>
+
                             </div>
 
-                            <button type="submit" class="btn btn-primary w-100">
+                            <button
+                                type="submit"
+                                class="btn btn-primary w-100">
+
                                 Ingresar
+
                             </button>
 
                         </form>
@@ -54,28 +80,49 @@
 
     </div>
 
+    <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
+    <!-- SweetAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script>
+        // Evento submit del formulario
         $("#frmLogin").submit(function(e) {
 
+            // Evita recargar la página
             e.preventDefault();
 
             $.ajax({
 
+                // Archivo que valida login
                 url: "validar.php",
+
                 type: "POST",
+
+                // Envía datos del formulario
                 data: $(this).serialize(),
 
                 success: function(response) {
 
+                    // Login correcto
                     if (response == "ok") {
 
-                        window.location = "../dashboard.php";
+                        window.location =
+                            "../dashboard.php";
 
                     } else {
 
-                        alert("Usuario o contraseña incorrectos");
+                        // Error de login
+                        Swal.fire({
+
+                            icon: 'error',
+
+                            title: 'Error',
+
+                            text: 'Usuario o contraseña incorrectos'
+
+                        });
 
                     }
 

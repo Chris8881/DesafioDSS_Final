@@ -1,32 +1,51 @@
 <?php
 
+// Muestra errores de PHP
 error_reporting(E_ALL);
+
 ini_set('display_errors', 1);
 
+// Verifica si el usuario inició sesión
 include("../includes/auth.php");
 
+// Conexión a la base de datos
 require_once __DIR__ . '/../config/conexion.php';
 
+/*
+|--------------------------------------------------------------------------
+| VALIDAR ID
+|--------------------------------------------------------------------------
+*/
 
 if (!isset($_GET['id'])) {
 
     die("ID no recibido");
 }
 
+// Obtiene el ID del producto
 $id = $_GET['id'];
+
+/*
+|--------------------------------------------------------------------------
+| CONSULTA PRODUCTO
+|--------------------------------------------------------------------------
+*/
 
 $sql = "SELECT * FROM productos
         WHERE id_producto='$id'";
 
 $resultado = mysqli_query($conexion, $sql);
 
+// Verifica errores SQL
 if (!$resultado) {
 
     die(mysqli_error($conexion));
 }
 
+// Obtiene datos del producto
 $producto = mysqli_fetch_assoc($resultado);
 
+// Verifica si existe producto
 if (!$producto) {
 
     die("Producto no encontrado");
@@ -43,17 +62,27 @@ if (!$producto) {
 
     <title>Detalle Producto</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
 
 </head>
 
 <body class="bg-light">
+
+    <!-- NAVBAR -->
+
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 
         <div class="container">
 
-            <a class="navbar-brand" href="../dashboard.php">
+            <a
+                class="navbar-brand"
+                href="../dashboard.php">
+
                 Inventario DSS
+
             </a>
 
             <button
@@ -75,7 +104,9 @@ if (!$producto) {
                         <a
                             class="nav-link"
                             href="../dashboard.php">
+
                             Dashboard
+
                         </a>
 
                     </li>
@@ -85,7 +116,9 @@ if (!$producto) {
                         <a
                             class="nav-link"
                             href="../productos/listar.php">
+
                             Productos
+
                         </a>
 
                     </li>
@@ -94,8 +127,10 @@ if (!$producto) {
 
                         <a
                             class="nav-link"
-                            href="../Inventario_DSS/productos/agregar.php">
+                            href="../productos/agregar.php">
+
                             Agregar
+
                         </a>
 
                     </li>
@@ -124,7 +159,9 @@ if (!$producto) {
                     <a
                         href="../login/logout.php"
                         class="btn btn-danger btn-sm">
+
                         Salir
+
                     </a>
 
                 </div>
@@ -135,11 +172,15 @@ if (!$producto) {
 
     </nav>
 
+    <!-- CONTENIDO -->
+
     <div class="container mt-5">
 
         <div class="card shadow">
 
             <div class="row">
+
+                <!-- IMAGEN -->
 
                 <div class="col-md-4 text-center p-4">
 
@@ -150,60 +191,120 @@ if (!$producto) {
 
                 </div>
 
+                <!-- INFORMACIÓN -->
+
                 <div class="col-md-8">
 
                     <div class="card-body">
 
                         <h2>
-                            <?php echo $producto['nombre']; ?>
+
+                            <?php
+                            echo $producto['nombre'];
+                            ?>
+
                         </h2>
 
                         <hr>
 
                         <p>
-                            <strong>Descripción:</strong><br>
-                            <?php echo $producto['descripcion']; ?>
+
+                            <strong>Descripción:</strong>
+
+                            <br>
+
+                            <?php
+                            echo $producto['descripcion'];
+                            ?>
+
                         </p>
 
                         <p>
+
                             <strong>Marca:</strong>
-                            <?php echo $producto['marca']; ?>
+
+                            <?php
+                            echo $producto['marca'];
+                            ?>
+
                         </p>
 
                         <p>
+
                             <strong>Categoría:</strong>
-                            <?php echo $producto['categoria']; ?>
+
+                            <?php
+                            echo $producto['categoria'];
+                            ?>
+
                         </p>
 
                         <p>
+
                             <strong>Proveedor:</strong>
-                            <?php echo $producto['proveedor']; ?>
+
+                            <?php
+                            echo $producto['proveedor'];
+                            ?>
+
                         </p>
 
                         <p>
+
                             <strong>Precio:</strong>
-                            $<?php echo $producto['precio']; ?>
+
+                            $<?php
+                                echo $producto['precio'];
+                                ?>
+
                         </p>
 
                         <p>
+
                             <strong>Stock:</strong>
-                            <?php echo $producto['stock']; ?>
+
+                            <?php
+                            echo $producto['stock'];
+                            ?>
+
                         </p>
 
                         <p>
+
                             <strong>Fecha:</strong>
-                            <?php echo $producto['fecha_ingreso']; ?>
+
+                            <?php
+                            echo $producto['fecha_ingreso'];
+                            ?>
+
                         </p>
 
                         <p>
+
                             <strong>Código:</strong>
-                            <?php echo $producto['codigo_producto']; ?>
+
+                            <?php
+                            echo $producto['codigo_producto'];
+                            ?>
+
                         </p>
+
+                        <!-- BOTONES -->
 
                         <a
                             href="listar.php"
                             class="btn btn-secondary">
+
                             Volver
+
+                        </a>
+
+                        <a
+                            href="editar.php?id=<?php echo $producto['id_producto']; ?>"
+                            class="btn btn-warning">
+
+                            Editar
+
                         </a>
 
                     </div>
@@ -215,6 +316,10 @@ if (!$producto) {
         </div>
 
     </div>
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 

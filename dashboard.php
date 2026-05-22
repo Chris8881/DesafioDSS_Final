@@ -1,27 +1,64 @@
 <?php
 
+// Verifica si el usuario inició sesión
 include("includes/auth.php");
 
+// Conexión a la base de datos
 require_once __DIR__ . '/config/conexion.php';
 
+/*
+| TOTAL PRODUCTOS
+*/
 
-$sqlProductos = "SELECT COUNT(*) AS total FROM productos";
-$resultadoProductos = mysqli_query($conexion, $sqlProductos);
-$totalProductos = mysqli_fetch_assoc($resultadoProductos);
+$sqlProductos = "SELECT COUNT(*) AS total
+                 FROM productos";
+
+$resultadoProductos = mysqli_query(
+    $conexion,
+    $sqlProductos
+);
+
+$totalProductos = mysqli_fetch_assoc(
+    $resultadoProductos
+);
+
+/*
+|--------------------------------------------------------------------------
+| PRODUCTOS ACTIVOS
+|--------------------------------------------------------------------------
+*/
 
 $sqlActivos = "SELECT COUNT(*) AS activos
                FROM productos
                WHERE estado = 1";
 
-$resultadoActivos = mysqli_query($conexion, $sqlActivos);
-$totalActivos = mysqli_fetch_assoc($resultadoActivos);
+$resultadoActivos = mysqli_query(
+    $conexion,
+    $sqlActivos
+);
+
+$totalActivos = mysqli_fetch_assoc(
+    $resultadoActivos
+);
+
+/*
+|--------------------------------------------------------------------------
+| STOCK BAJO
+|--------------------------------------------------------------------------
+*/
 
 $sqlStock = "SELECT COUNT(*) AS bajos
              FROM productos
              WHERE stock <= 5";
 
-$resultadoStock = mysqli_query($conexion, $sqlStock);
-$totalStock = mysqli_fetch_assoc($resultadoStock);
+$resultadoStock = mysqli_query(
+    $conexion,
+    $sqlStock
+);
+
+$totalStock = mysqli_fetch_assoc(
+    $resultadoStock
+);
 
 ?>
 
@@ -34,17 +71,28 @@ $totalStock = mysqli_fetch_assoc($resultadoStock);
 
     <title>Dashboard</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
 
 </head>
 
 <body class="bg-light">
+
+    <!-- NAVBAR -->
+
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 
         <div class="container">
 
-            <a class="navbar-brand" href="../dashboard.php">
+            <a
+                class="navbar-brand"
+                href="dashboard.php">
+
                 Inventario DSS
+
             </a>
 
             <button
@@ -59,14 +107,18 @@ $totalStock = mysqli_fetch_assoc($resultadoStock);
 
             <div class="collapse navbar-collapse" id="menu">
 
+                <!-- MENÚ -->
+
                 <ul class="navbar-nav me-auto">
 
                     <li class="nav-item">
 
                         <a
-                            class="nav-link"
-                            href="../dashboard.php">
+                            class="nav-link active"
+                            href="dashboard.php">
+
                             Dashboard
+
                         </a>
 
                     </li>
@@ -75,8 +127,10 @@ $totalStock = mysqli_fetch_assoc($resultadoStock);
 
                         <a
                             class="nav-link"
-                            href="../productos/listar.php">
+                            href="productos/listar.php">
+
                             Productos
+
                         </a>
 
                     </li>
@@ -85,8 +139,10 @@ $totalStock = mysqli_fetch_assoc($resultadoStock);
 
                         <a
                             class="nav-link"
-                            href="../Inventario_DSS/productos/agregar.php">
+                            href="productos/agregar.php">
+
                             Agregar
+
                         </a>
 
                     </li>
@@ -113,9 +169,11 @@ $totalStock = mysqli_fetch_assoc($resultadoStock);
                     </span>
 
                     <a
-                        href="../login/logout.php"
+                        href="login/logout.php"
                         class="btn btn-danger btn-sm">
+
                         Salir
+
                     </a>
 
                 </div>
@@ -126,20 +184,30 @@ $totalStock = mysqli_fetch_assoc($resultadoStock);
 
     </nav>
 
+    <!-- CONTENIDO -->
+
     <div class="container mt-5">
+
+        <!-- BIENVENIDA -->
 
         <div class="mb-4">
 
             <h1>
+
                 Bienvenido,
                 <?php echo $_SESSION['nombre']; ?>
+
             </h1>
 
             <p class="text-muted">
+
                 Sistema de Inventario de Productos
+
             </p>
 
         </div>
+
+        <!-- TARJETAS -->
 
         <div class="row">
 
@@ -152,11 +220,17 @@ $totalStock = mysqli_fetch_assoc($resultadoStock);
                     <div class="card-body">
 
                         <h5 class="text-muted">
+
                             Total Productos
+
                         </h5>
 
                         <h1>
-                            <?php echo $totalProductos['total']; ?>
+
+                            <?php
+                            echo $totalProductos['total'];
+                            ?>
+
                         </h1>
 
                     </div>
@@ -174,11 +248,17 @@ $totalStock = mysqli_fetch_assoc($resultadoStock);
                     <div class="card-body">
 
                         <h5 class="text-muted">
+
                             Productos Activos
+
                         </h5>
 
                         <h1 class="text-success">
-                            <?php echo $totalActivos['activos']; ?>
+
+                            <?php
+                            echo $totalActivos['activos'];
+                            ?>
+
                         </h1>
 
                     </div>
@@ -196,11 +276,17 @@ $totalStock = mysqli_fetch_assoc($resultadoStock);
                     <div class="card-body">
 
                         <h5 class="text-muted">
+
                             Stock Bajo
+
                         </h5>
 
                         <h1 class="text-danger">
-                            <?php echo $totalStock['bajos']; ?>
+
+                            <?php
+                            echo $totalStock['bajos'];
+                            ?>
+
                         </h1>
 
                     </div>
@@ -211,26 +297,32 @@ $totalStock = mysqli_fetch_assoc($resultadoStock);
 
         </div>
 
-        <!-- BOTONES -->
+        <!-- ACCESOS RÁPIDOS -->
 
         <div class="card shadow border-0">
 
             <div class="card-body">
 
                 <h4 class="mb-4">
+
                     Accesos Rápidos
+
                 </h4>
 
                 <a
                     href="productos/listar.php"
                     class="btn btn-primary">
+
                     Ver Productos
+
                 </a>
 
                 <a
                     href="productos/agregar.php"
                     class="btn btn-success">
+
                     Agregar Producto
+
                 </a>
 
                 <a
@@ -244,8 +336,10 @@ $totalStock = mysqli_fetch_assoc($resultadoStock);
 
                 <a
                     href="login/logout.php"
-                    class="btn btn-danger">
+                    class="btn btn-dark">
+
                     Cerrar Sesión
+
                 </a>
 
             </div>
@@ -253,6 +347,10 @@ $totalStock = mysqli_fetch_assoc($resultadoStock);
         </div>
 
     </div>
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 

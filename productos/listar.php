@@ -1,9 +1,24 @@
 <?php
+
+// Verifica sesión del usuario
 include("../includes/auth.php");
+
+// Conexión a la base de datos
 require_once __DIR__ . '/../config/conexion.php';
 
+/*
+|--------------------------------------------------------------------------
+| CONSULTA PRODUCTOS
+|--------------------------------------------------------------------------
+*/
+
 $sql = "SELECT * FROM productos";
-$resultado = mysqli_query($conexion, $sql);
+
+$resultado = mysqli_query(
+    $conexion,
+    $sql
+);
+
 ?>
 
 <!DOCTYPE html>
@@ -12,22 +27,37 @@ $resultado = mysqli_query($conexion, $sql);
 <head>
 
     <meta charset="UTF-8">
+
     <title>Productos</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap -->
 
-    <link rel="stylesheet"
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- DataTables -->
+
+    <link
+        rel="stylesheet"
         href="https://cdn.datatables.net/2.0.7/css/dataTables.bootstrap5.css">
 
 </head>
 
 <body class="bg-light">
+
+    <!-- NAVBAR -->
+
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 
         <div class="container">
 
-            <a class="navbar-brand" href="../dashboard.php">
+            <a
+                class="navbar-brand"
+                href="../dashboard.php">
+
                 Inventario DSS
+
             </a>
 
             <button
@@ -42,6 +72,8 @@ $resultado = mysqli_query($conexion, $sql);
 
             <div class="collapse navbar-collapse" id="menu">
 
+                <!-- MENÚ -->
+
                 <ul class="navbar-nav me-auto">
 
                     <li class="nav-item">
@@ -49,7 +81,9 @@ $resultado = mysqli_query($conexion, $sql);
                         <a
                             class="nav-link"
                             href="../dashboard.php">
+
                             Dashboard
+
                         </a>
 
                     </li>
@@ -57,9 +91,11 @@ $resultado = mysqli_query($conexion, $sql);
                     <li class="nav-item">
 
                         <a
-                            class="nav-link"
+                            class="nav-link active"
                             href="../productos/listar.php">
+
                             Productos
+
                         </a>
 
                     </li>
@@ -68,12 +104,13 @@ $resultado = mysqli_query($conexion, $sql);
 
                         <a
                             class="nav-link"
-                            href="../Inventario_DSS/productos/agregar.php">
+                            href="../productos/agregar.php">
+
                             Agregar
+
                         </a>
 
                     </li>
-                    
 
                 </ul>
 
@@ -99,7 +136,9 @@ $resultado = mysqli_query($conexion, $sql);
                     <a
                         href="../login/logout.php"
                         class="btn btn-danger btn-sm">
+
                         Salir
+
                     </a>
 
                 </div>
@@ -110,14 +149,20 @@ $resultado = mysqli_query($conexion, $sql);
 
     </nav>
 
+    <!-- CONTENIDO -->
+
     <div class="container mt-5">
 
         <div class="d-flex justify-content-between mb-3">
 
             <h2>Inventario de Productos</h2>
 
-            <a href="agregar.php" class="btn btn-primary">
+            <a
+                href="agregar.php"
+                class="btn btn-primary">
+
                 Nuevo Producto
+
             </a>
 
         </div>
@@ -126,63 +171,150 @@ $resultado = mysqli_query($conexion, $sql);
 
             <div class="card-body">
 
-                <table id="tablaProductos" class="table table-bordered table-hover">
+                <table
+                    id="tablaProductos"
+                    class="table table-bordered table-hover align-middle">
 
                     <thead class="table-dark">
 
                         <tr>
+
                             <th>ID</th>
+
                             <th>Imagen</th>
+
                             <th>Nombre</th>
+
                             <th>Marca</th>
+
                             <th>Categoría</th>
+
                             <th>Precio</th>
+
                             <th>Stock</th>
+
                             <th>Estado</th>
+
                             <th>Acciones</th>
+
                         </tr>
 
                     </thead>
 
                     <tbody>
 
-                        <?php while ($fila = mysqli_fetch_assoc($resultado)) { ?>
+                        <?php
+                        while (
+                            $fila =
+                            mysqli_fetch_assoc($resultado)
+                        ) {
+                        ?>
 
                             <tr>
 
-                                <td><?php echo $fila['id_producto']; ?></td>
+                                <!-- ID -->
+
+                                <td>
+
+                                    <?php
+                                    echo $fila['id_producto'];
+                                    ?>
+
+                                </td>
+
+                                <!-- IMAGEN -->
 
                                 <td>
 
                                     <img
                                         src="../uploads/productos/<?php echo $fila['imagen']; ?>"
-                                        width="70">
+                                        width="70"
+                                        class="rounded border">
 
                                 </td>
 
-                                <td><?php echo $fila['nombre']; ?></td>
-
-                                <td><?php echo $fila['marca']; ?></td>
-
-                                <td><?php echo $fila['categoria']; ?></td>
-
-                                <td>$<?php echo $fila['precio']; ?></td>
-
-                                <td><?php echo $fila['stock']; ?></td>
+                                <!-- NOMBRE -->
 
                                 <td>
 
                                     <?php
-                                    if ($fila['estado'] == 1) {
-                                        echo "<span class='badge bg-success'>Activo</span>";
-                                    } else {
-                                        echo "<span class='badge bg-danger'>Inactivo</span>";
-                                    }
+                                    echo $fila['nombre'];
                                     ?>
 
                                 </td>
 
+                                <!-- MARCA -->
+
                                 <td>
+
+                                    <?php
+                                    echo $fila['marca'];
+                                    ?>
+
+                                </td>
+
+                                <!-- CATEGORÍA -->
+
+                                <td>
+
+                                    <?php
+                                    echo $fila['categoria'];
+                                    ?>
+
+                                </td>
+
+                                <!-- PRECIO -->
+
+                                <td>
+
+                                    $
+                                    <?php
+                                    echo $fila['precio'];
+                                    ?>
+
+                                </td>
+
+                                <!-- STOCK -->
+
+                                <td>
+
+                                    <?php
+                                    echo $fila['stock'];
+                                    ?>
+
+                                </td>
+
+                                <!-- ESTADO -->
+
+                                <td>
+
+                                    <?php
+
+                                    if (
+                                        $fila['estado'] == 1
+                                    ) {
+
+                                        echo "
+                                        <span class='badge bg-success'>
+                                            Activo
+                                        </span>";
+                                    } else {
+
+                                        echo "
+                                        <span class='badge bg-danger'>
+                                            Inactivo
+                                        </span>";
+                                    }
+
+                                    ?>
+
+                                </td>
+
+                                <!-- BOTONES -->
+
+                                <td>
+
+                                    <!-- VER -->
 
                                     <a
                                         href="detalle.php?id=<?php echo $fila['id_producto']; ?>"
@@ -192,6 +324,8 @@ $resultado = mysqli_query($conexion, $sql);
 
                                     </a>
 
+                                    <!-- EDITAR -->
+
                                     <a
                                         href="editar.php?id=<?php echo $fila['id_producto']; ?>"
                                         class="btn btn-warning btn-sm">
@@ -199,6 +333,8 @@ $resultado = mysqli_query($conexion, $sql);
                                         Editar
 
                                     </a>
+
+                                    <!-- ELIMINAR -->
 
                                     <button
                                         class="btn btn-danger btn-sm btnEliminar"
@@ -224,39 +360,60 @@ $resultado = mysqli_query($conexion, $sql);
 
     </div>
 
+    <!-- jQuery -->
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
+    <!-- Bootstrap -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- DataTables -->
 
     <script src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
 
     <script src="https://cdn.datatables.net/2.0.7/js/dataTables.bootstrap5.js"></script>
 
+    <!-- SweetAlert -->
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
+        // Inicializa DataTable
         new DataTable('#tablaProductos');
+
+        /*
+        |--------------------------------------------------------------------------
+        | ELIMINAR PRODUCTO
+        |--------------------------------------------------------------------------
+        */
 
         $('.btnEliminar').click(function() {
 
+            // Obtiene ID del producto
             let id = $(this).data('id');
 
             Swal.fire({
 
                 title: '¿Eliminar producto?',
+
                 text: 'Esta acción no se puede deshacer',
+
                 icon: 'warning',
 
                 showCancelButton: true,
 
                 confirmButtonColor: '#d33',
+
                 cancelButtonColor: '#3085d6',
 
                 confirmButtonText: 'Sí, eliminar',
+
                 cancelButtonText: 'Cancelar'
 
             }).then((result) => {
 
+                // Si confirma
                 if (result.isConfirmed) {
 
                     window.location =
